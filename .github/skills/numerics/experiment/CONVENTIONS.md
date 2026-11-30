@@ -39,6 +39,7 @@ When the block and the files disagree, the files win; fix the block and say so.
 ## Provenance
 
 - Every case in `plan.yaml` records solver commit, build, config hash and output path.
+- Each phase skill directly commits all changes it makes in the investigation repo before exiting (including before pausing for approval, dispositions, or waiting on runs), with the stage prefix `<stage>: <summary>` (`init:`, `frame:`, `design:`, `run:`, `analyse:`, `review:`, `close:`). Respect `CONSTRAINTS.md` "Changes to leave untouched".
 - Solver changes are committed in the solver repo on an experiment branch with the trailer `Investigation: <investigation name>/<NN>`, and run from a frozen build.
 - Every number in a log is a **ledger** entry: the number, its window or denominator, and the script in `scripts/` or `tools/` whose table it comes from.
 

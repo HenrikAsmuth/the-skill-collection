@@ -29,10 +29,10 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first.
 4. **Verdicts.** Apply each hypothesis's acceptance criteria: supported, refuted or inconclusive, with the ledger entry and an evidence level. List what no prediction covered as **unexplained observations**, described, with no mechanism attached.
    _Done when_ every hypothesis has a verdict that cites a table.
 
-5. **Write Results** in `LOG.md`: bottom line, validity verdicts, one table per question, verdicts, unexplained observations, proposed changes to `STATE.md` (applied later by `/experiment-close`). Re-run the quoted numbers and correct mismatches. Set phase `review`.
+5. **Write Results** in `LOG.md`: bottom line, validity verdicts, one table per question, verdicts, unexplained observations, proposed changes to `STATE.md` (applied later by `/experiment-close`). Re-run the quoted numbers and correct mismatches. Set phase `review` and commit all stage changes in the investigation repo (`analyse: <summary>`).
    _Done when_ the log's numbers match the tables and every link resolves.
 
-6. **Discuss** the results with the user, explain-only, and recommend `/experiment-review`.
+6. **Discuss** the results with the user, explain-only, and recommend `/experiment-review`. Commit any follow-up edits requested by the user (`analyse: <summary>`).
 
 ## Working rules
 

@@ -38,3 +38,4 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first. Requires `frame_appro
 8. **Approval.** Present the design, bottom line first. On approval set `design_approved` and the phase:
    - with `SPEC.md`: phase `implement`. Hand off to the user: `/review-spec` on `SPEC.md`, then `/implement` (or `/implement-spec`) in the solver repo on the experiment branch; `/experiment-run` then records the commit.
    - without: phase `run`; recommend `/experiment-run`.
+   Commit all stage changes in the investigation repo (`design: <summary>`) before exiting.

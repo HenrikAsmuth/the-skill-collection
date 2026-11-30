@@ -23,4 +23,4 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first. Requires `design_appr
 4. **First-output check.** Once each case has written its first output: the process is alive, the log and first fields are free of NaN/Inf, and the first diagnostic values sit in the plausible range from `METRICS.md`. Stop or relaunch only runs you launched, by their recorded PID or job id.
    _Done when_ every case has passed or is marked failed with a log excerpt.
 
-5. **Status.** Update each case's status in `plan.yaml`. Report progress as simulated time against `planned_end`, the estimated finish, and failures with log excerpts. When every case is finished or failed, set phase `analyse` and recommend `/experiment-analyse`.
+5. **Status.** Update each case's status in `plan.yaml`. Report progress as simulated time against `planned_end`, the estimated finish, and failures with log excerpts. When every case is finished or failed, set phase `analyse` and recommend `/experiment-analyse`. Commit all stage changes in the investigation repo (`run: <summary>`) before exiting.

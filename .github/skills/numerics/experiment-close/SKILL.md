@@ -19,6 +19,6 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first.
 
 3. **Registries.** `TESTBEDS.md`: proxy-validity evidence gained. `METRICS.md`: new metrics, and validation status from the null cases. `GLOSSARY.md`: new case names, switches and concepts, through the domain-modeling skill.
 
-4. **Freeze.** Set `closed` and phase `closed`, check every link, and commit the investigation repo as "Close iteration NN: <bottom line>".
+4. **Freeze.** Set `closed` and phase `closed`, check every link, and commit all stage changes in the investigation repo as `close: <bottom line>`.
 
 5. **Hand over.** Report the bottom line and the top Next item; recommend a fresh session and `/experiment-frame`.

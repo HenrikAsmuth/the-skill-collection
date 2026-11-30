@@ -27,4 +27,4 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first.
 3. **Dispositions.** Propose accept or reject with a one-line reason for each finding, and present them to the user as one list. The user decides.
    _Done when_ every finding carries the user's disposition in `review.md`.
 
-4. **Apply** the accepted findings: re-run the affected scripts, correct the Results in `LOG.md` marked "corrected after review", and summarise the changes in the Review section. Set phase `close` and recommend `/experiment-close`.
+4. **Apply** the accepted findings: re-run the affected scripts, correct the Results in `LOG.md` marked "corrected after review", and summarise the changes in the Review section. Set phase `close` and recommend `/experiment-close`. Commit all stage changes in the investigation repo (`review: <summary>`) before exiting (including `review.md` and `scripts/review_*` if pausing for dispositions).
