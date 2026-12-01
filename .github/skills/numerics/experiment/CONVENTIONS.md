@@ -40,6 +40,7 @@ When the block and the files disagree, the files win; fix the block and say so.
 
 - Every case in `plan.yaml` records solver commit, build, config hash and output path (or `status: skipped` with `skip_reason` when halted or declined at a stage gate). Multi-stage plans with mid-run Go/No-Go gates may add an optional `stages:` block (one entry per gated stage, not un-gated sub-batches) and tag each case with `stage: <id>`.
 - Each phase skill directly commits all changes it makes in the investigation repo before exiting (including before pausing for approval, dispositions, or waiting on runs), with the stage prefix `<stage>: <summary>` (`init:`, `frame:`, `design:`, `run:`, `analyse:`, `review:`, `close:`). Respect `CONSTRAINTS.md` "Changes to leave untouched".
+- If the investigation repo provides a check script (e.g. `tools/check_repo.py`), run it before committing.
 - Solver changes are committed in the solver repo on an experiment branch with the trailer `Investigation: <investigation name>/<NN>`, and run from a frozen build.
 - Every number in a log is a **ledger** entry: the number, its window or denominator, and the script in `scripts/` or `tools/` whose table it comes from.
 

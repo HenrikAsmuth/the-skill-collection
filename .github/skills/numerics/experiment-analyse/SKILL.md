@@ -25,13 +25,13 @@ For a mid-run stage gate (`plan.yaml` stage `status: gate_pending`), run steps 1
    - **Noise band**: from replicates or temporal variability, stated per metric.
    _Done when_ every item has a verdict. A failed item becomes finding #1, and results resting on it stay unjudged; when it invalidates the design, commit and hand back to `/experiment` for the `experiment-design` detour (in stage-gate mode, see below).
 
-3. **Compute.** Each analysis is a script in `scripts/` that reuses `tools/` and the `METRICS.md` definitions and writes a table to `tables/`; figures read the tables. Quote numbers from tables only.
-   _Done when_ every acceptance criterion (or gate criterion) has its number in a table.
+3. **Compute.** Each analysis is a script in `scripts/` that reuses `tools/` and the `METRICS.md` definitions and writes a table to `tables/`; figures read the tables. Quote numbers from tables only. Every verdict, gate, or pass/fail column emitted by an analysis script must be computed directly from locked numerical tolerances and criteria—never written as a hardcoded string literal.
+   _Done when_ every acceptance criterion (or gate criterion) has its number in a table and no verdict column is hardcoded.
 
 4. **Verdicts.** Apply each hypothesis's acceptance criteria: supported, refuted or inconclusive, with the ledger entry and an evidence level. List what no prediction covered as **unexplained observations**, described, with no mechanism attached.
    _Done when_ every hypothesis has a verdict that cites a table.
 
-5. **Write Results** in `LOG.md`: bottom line, validity verdicts, one table per question, verdicts, unexplained observations, proposed changes to `STATE.md` (applied later by `/experiment-close`). In multi-stage iterations, reuse the stage scripts and tables already in `scripts/` and `tables/` to write one unified Results section. Re-run the quoted numbers and correct mismatches. Set phase `review` and commit all stage changes in the investigation repo (`analyse: <summary>`).
+5. **Write Results** in `LOG.md`: bottom line, validity verdicts, one table per question, verdicts, unexplained observations, proposed changes to `STATE.md` and `METRICS.md` (applied later by `/experiment-close`). Before proposing to mark any metric `validated` in `METRICS.md`, verify that every locked analytic and solver-null check for that metric passed within tolerance; any failed or unreported check keeps the metric unvalidated. In multi-stage iterations, reuse the stage scripts and tables already in `scripts/` and `tables/` to write one unified Results section. Re-run the quoted numbers and correct mismatches. Set phase `review` and commit all stage changes in the investigation repo (`analyse: <summary>`).
    _Done when_ the log's numbers match the tables and every link resolves.
 
 6. **Discuss** the results with the user, explain-only. Commit any follow-up edits requested by the user (`analyse: <summary>`) and hand back to `/experiment` per `CONVENTIONS.md`.
@@ -50,5 +50,5 @@ Replaces steps 4–6 when evaluating a mid-run stage gate (`NN · gate-<stage>`)
 ## Working rules
 
 - Run scripts with the interpreter and environment from `CONSTRAINTS.md`.
-- Analysis scripts are disposable evidence: keep them runnable; skip linting and unit tests.
+- Analysis scripts in `scripts/` are disposable evidence: keep them runnable; skip linting and unit tests. Reusable metric and loader functions belong in `tools/` with unit tests covering boundary and edge cases (including floating-point window edges).
 - Read large outputs lazily and subsample in time; outputs stay in the data root.
