@@ -38,7 +38,7 @@ When the block and the files disagree, the files win; fix the block and say so.
 
 ## Provenance
 
-- Every case in `plan.yaml` records solver commit, build, config hash and output path.
+- Every case in `plan.yaml` records solver commit, build, config hash and output path (or `status: skipped` with `skip_reason` when halted or declined at a stage gate). Multi-stage plans with mid-run Go/No-Go gates may add an optional `stages:` block (one entry per gated stage, not un-gated sub-batches) and tag each case with `stage: <id>`.
 - Each phase skill directly commits all changes it makes in the investigation repo before exiting (including before pausing for approval, dispositions, or waiting on runs), with the stage prefix `<stage>: <summary>` (`init:`, `frame:`, `design:`, `run:`, `analyse:`, `review:`, `close:`). Respect `CONSTRAINTS.md` "Changes to leave untouched".
 - Solver changes are committed in the solver repo on an experiment branch with the trailer `Investigation: <investigation name>/<NN>`, and run from a frozen build.
 - Every number in a log is a **ledger** entry: the number, its window or denominator, and the script in `scripts/` or `tools/` whose table it comes from.
@@ -75,6 +75,13 @@ A question asked during any phase ("why", "elaborate", "what is") gets its answe
 - Each phase reads `STATE.md`, `CONSTRAINTS.md` and its own iteration folder, and earlier logs only through the links in `STATE.md`.
 - Closed logs are frozen; new knowledge goes into the open iteration and `STATE.md`.
 - `STATE.md` holds the current picture: superseded items move to "Did not work" or leave with a one-line reason and a link.
+
+## Session isolation and handoff
+
+- **Single phase per session.** Every `experiment-*` phase skill runs in a fresh session dedicated to that single phase (and to one stage for multi-stage `run` or stage-gate evaluation). If a different `experiment-*` phase skill—or a different stage—is invoked in a session that already ran a phase, refuse to run in-place, explain that cross-phase execution introduces context pollution and confirmation bias, and direct the user to advance from `/experiment` (or a fresh session).
+- **Allowed within the same phase.** Multi-turn refinement before approval, status checks or relaunches within the same `run` stage, explain-only Q&A, discussion and dispositions, embedded helper skills (`diagnosing-bugs`, `research`, `grilling`, `domain-modeling`), and bounded `task` subagents (such as `experiment-review`'s independent reviewer) all stay in the phase session.
+- **Orchestrator owns spawning.** `/experiment` is the sole spawner of phase sessions via `create_session`. Child phase sessions never call `create_session` to launch a subsequent phase, even if asked to "launch the next session"—direct the user back to the parent `/experiment` session.
+- **Exit handoff.** On exit, commit all stage changes, update the status block (and `plan.yaml`), report a concise summary, and end cleanly so `/experiment` advances. When running standalone without a parent `/experiment` session, instruct the user to run `/experiment` in a fresh session (or, for solver implementation with `SPEC.md`, `/review-spec` then `/implement` in a fresh solver-repo session).
 
 ## Delegation
 

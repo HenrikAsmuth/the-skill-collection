@@ -21,4 +21,4 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first.
 
 4. **Freeze.** Set `closed` and phase `closed`, check every link, and commit all stage changes in the investigation repo as `close: <bottom line>`.
 
-5. **Hand over.** Report the bottom line and the top Next item; recommend a fresh session and `/experiment-frame`.
+5. **Hand over.** Report the bottom line and the top Next item, and hand back to `/experiment` per `CONVENTIONS.md`.

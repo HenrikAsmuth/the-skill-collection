@@ -8,9 +8,19 @@ predictions:
     if_true: <expected outcome>
     if_false: <expected outcome>
 
+# Optional: include only for multi-stage plans with mid-run Go/No-Go gates
+# (one entry per gated stage, not un-gated sub-batches). Omit for single-stage iterations.
+# stages:
+#   - id: A
+#     gate: "Stage Gate A -> B (LOG.md Design)"   # or: none (for final stage)
+#     status: pending                             # pending | active | gate_pending | passed | halted | validity_failed
+#     gate_approved:                              # YYYY-MM-DD, set on user confirmation
+#     decision:                                   # verdict + script/table citation
+
 cases:
   - id: <case id, GLOSSARY naming>
     description: <in words>
+    # stage: A            # required only when stages: is present
     testbed: <TESTBEDS.md id>
     role: test            # test | control | bridge | null
     control: <case id, or path of an existing baseline run>
@@ -18,8 +28,9 @@ cases:
     serves: [P1]
     planned_end: <simulated time or iterations>
     estimate: <wall time, resources>
-    # Filled by /experiment-run
-    status: planned       # planned | launched | running | finished | failed
+    # Filled by /experiment-run (or gate evaluation for skipped cases)
+    status: planned       # planned | launched | running | finished | failed | skipped
+    # skip_reason:        # set when status is skipped
     solver_commit:
     build:
     config_hash:

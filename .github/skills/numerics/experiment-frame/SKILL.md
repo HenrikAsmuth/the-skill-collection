@@ -26,10 +26,10 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first.
    - A link that is a suspected defect provable from the code gets settled here; use the diagnosing-bugs skill for a tight check.
    - A link resting on an external claim gets verified against the primary source with the research skill, or marked unverified.
    - A chain the code contradicts is rewritten or dropped, with the reason in `LOG.md`.
-   - When the desk check answers the question, commit all stage changes in the investigation repo (`frame: <summary>`), say so and recommend `/experiment-close`.
+   - When the desk check answers the question, commit all stage changes in the investigation repo (`frame: <summary>`), say so and hand back to `/experiment` for the close detour.
    _Done when_ every link carries a citation, a verified source, or "unverifiable without a run".
 
 5. **Predictions.** For each hypothesis, predictions on metrics from `METRICS.md`: the outcome if true, the outcome if false, and its size against the known noise band. Mirror them into `plan.yaml`.
    _Done when_ each hypothesis has a prediction that would refute it, and every pair of hypotheses differs in at least one prediction.
 
-6. **Approval.** Present the Frame, bottom line first. When the user wants it stress-tested, run the grilling skill on it. On approval set `frame_approved` and phase `design`, and recommend `/experiment-design`. Commit all stage changes in the investigation repo (`frame: <summary>`) before exiting.
+6. **Approval.** Present the Frame, bottom line first. When the user wants it stress-tested, run the grilling skill on it. On approval set `frame_approved` and phase `design`. Commit all stage changes in the investigation repo (`frame: <summary>`) and hand back to `/experiment` per `CONVENTIONS.md`.

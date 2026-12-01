@@ -21,11 +21,11 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first. Requires `frame_appro
    - the baseline with the switch off, from the same build;
    - the configuration without the suspected ingredient;
    - replicates, or a variability estimate, wherever the noise band is unknown.
-   Name cases with `GLOSSARY.md` terms.
+   Name cases with `GLOSSARY.md` terms. For multi-stage plans with mid-run Go/No-Go gates, add an optional `stages:` list to `plan.yaml` (one entry per gated stage, not un-gated execution sub-batches) and tag every case with `stage: <id>`.
    _Done when_ every prediction maps to a test case and its control, and every case states its role and the predictions it serves.
 
-4. **Acceptance criteria.** For each hypothesis, the outcome that supports it and the outcome that refutes it: metric, window, threshold against the noise band. Write them into the Design section; once runs start they stay fixed, and any later change is recorded as a change.
-   _Done when_ an analyst could give every verdict from the criteria alone.
+4. **Acceptance criteria.** For each hypothesis, the outcome that supports it and the outcome that refutes it: metric, window, threshold against the noise band. Write them into the Design section; once runs start they stay fixed, and any later change is recorded as a change. When `stages:` is used, lock each stage gate's Go/No-Go criteria (metric, window, threshold, and conditional cases unlocked or skipped) in Design alongside the hypothesis criteria.
+   _Done when_ an analyst could give every verdict (and every stage-gate Go/No-Go call) from the criteria alone.
 
 5. **Diagnostics.** Every new or changed diagnostic gets a **null case** in the matrix: a configuration with a known answer (zero by construction, analytic solution, conservation identity, bitwise equality with the switch off). Existing metrics that a verdict depends on and that `METRICS.md` lists as not validated get one too.
    _Done when_ every metric in an acceptance criterion is validated or has a null case.
@@ -35,7 +35,4 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first. Requires `frame_appro
 
 7. **Budget.** Estimate wall time and resources per case and in total against `CONSTRAINTS.md`. Order the cases so the cheapest discriminating ones finish first.
 
-8. **Approval.** Present the design, bottom line first. On approval set `design_approved` and the phase:
-   - with `SPEC.md`: phase `implement`. Hand off to the user: `/review-spec` on `SPEC.md`, then `/implement` (or `/implement-spec`) in the solver repo on the experiment branch; `/experiment-run` then records the commit.
-   - without: phase `run`; recommend `/experiment-run`.
-   Commit all stage changes in the investigation repo (`design: <summary>`) before exiting.
+8. **Approval.** Present the design, bottom line first. On approval set `design_approved` and phase `implement` (with `SPEC.md`) or `run` (without). Commit all stage changes in the investigation repo (`design: <summary>`) and hand back to `/experiment` per `CONVENTIONS.md`.

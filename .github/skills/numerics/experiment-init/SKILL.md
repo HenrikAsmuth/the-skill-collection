@@ -27,4 +27,4 @@ Creates the investigation repo and records everything specific to this investiga
 
 6. **State and pointers.** Without prior material, write the Problem and Setup sections of `STATE.md` with the user and leave the rest empty. Write `AGENTS.md` from `AGENTS.template.md`; create `iterations/`.
 
-7. **Commit** all stage changes in the investigation repo as `init: <summary>`. Report the files created and recommend `/experiment-frame`.
+7. **Commit** all stage changes in the investigation repo as `init: <summary>`. Report the files created and hand back to `/experiment` per `CONVENTIONS.md`.
