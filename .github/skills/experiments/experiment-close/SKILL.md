@@ -1,6 +1,6 @@
 ---
 name: experiment-close
-description: Close an iteration of a numerical investigation and carry its results into STATE.md.
+description: Close an iteration of an investigation and carry its results into STATE.md.
 disable-model-invocation: true
 ---
 

@@ -62,6 +62,10 @@ Dropped or rewritten after the desk check: <hypothesis, reason>.
 
 <Wall time and resources per case and in total.>
 
+### Launch
+
+<Command that starts the cases detached from a fresh shell in the repo, one per stage when staged; or "after implementation" with SPEC.md.>
+
 ## 3. Results
 
 ### Bottom line

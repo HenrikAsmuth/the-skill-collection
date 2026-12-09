@@ -12,7 +12,7 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first.
 
 ## Steps
 
-1. **Dispatch** (branch: no `review.md` yet; with an external review already in `review.md`, go to step 2). Start one subagent in a fresh context, read-only on the solver and the data, writing only `review.md` and its own scripts as `scripts/review_*`. Give it the iteration folder, `CONSTRAINTS.md`, `METRICS.md`, the path of `CONVENTIONS.md`, the solver commits, and these tasks:
+1. **Dispatch** (branch: no `review.md` yet; with an external review already in `review.md`, go to step 2). Start one subagent in a fresh context, read-only on the solver and the data, writing only `review.md` and its own scripts as `scripts/review_*`. Give it the iteration folder, `CONSTRAINTS.md`, `METRICS.md`, the paths of `CONVENTIONS.md` and the domain profile, the solver commits, and these tasks:
    - recompute with its own code the numbers each verdict rests on, and flag differences above 10 %;
    - check the analysis scripts for errors in units, normalisation, windows and which level or region owns a value;
    - check each claim's evidence level against its evidence, and each exclusion for a test that could have shown the effect;

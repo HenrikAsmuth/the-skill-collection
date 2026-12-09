@@ -17,14 +17,15 @@ Use `/establish-coding-standards` to reconcile conventions in an existing codeba
 
 See the [establish-coding-standards skill](.github/skills/engineering/establish-coding-standards/SKILL.md) for the full workflow.
 
-## Numerical experiments
+## Experiments (numerical and ML)
 
-The `numerics/` skills run an iterative numerical investigation (hypothesis, run, evaluation, repeat) as a fixed sequence of phases, each its own skill. Use `/experiment` to check where an investigation stands and orchestrate its phases as nested sessions in the VS Code session tree (confirming before spawning, then optionally auto-advancing across unblocked phases up to the next gate).
+The `experiments/` skills run an iterative investigation (hypothesis, run, evaluation, repeat) as a fixed sequence of phases, each its own skill. A domain profile ([numerics](.github/skills/experiments/experiment/domains/numerics.md), [ml](.github/skills/experiments/experiment/domains/ml.md)) supplies the domain-specific vocabulary, validity checks and run checks. Use `/experiment` to check where an investigation stands and orchestrate its phases as nested sessions in the VS Code session tree (confirming before spawning, then optionally auto-advancing across unblocked phases up to the next gate).
 
-- `/experiment-init` once per investigation: sets up the investigation repo and records everything specific to it (resources, data, solver repo and build rules, test beds, metrics). Expects a domain model from `/grill-with-docs`.
-- Per iteration: `/experiment-frame` (hypotheses checked against the code, predictions), `/experiment-design` (cases with controls, acceptance criteria fixed before runs, solver spec), implementation with `/review-spec` and `/implement` in the solver repo, `/experiment-run`, `/experiment-analyse`, `/experiment-review`, `/experiment-close`.
+- `/experiment-init` once per investigation (re-run to fill gaps): sets up the investigation repo and records everything specific to it (domain, flow, resources, data, solver repo and build rules, test beds, metrics). In a repo with its own experiment conventions it maps the suite onto them instead of imposing its layout. Expects a domain model from `/grill-with-docs`.
+- Per iteration: `/experiment-frame` (hypotheses checked against the code, predictions), `/experiment-design` (cases with controls, acceptance criteria fixed before runs, solver spec; ends runnable with a launch command you can also start by hand), implementation with `/review-spec` and `/implement` in the solver repo, `/experiment-run` (launch or attach, monitor, recover), `/experiment-analyse` (ends with a cold read of the results), `/experiment-review`, `/experiment-close`.
+- The **light flow** (default for ML) runs frame and design as one session and review only on request.
 
-Logs, plans and small results live in the investigation repo, one folder per iteration, with a living `STATE.md`; solver changes stay in the solver's git, linked by a commit trailer. Shared rules and file templates: [numerics/experiment/](.github/skills/numerics/experiment/).
+Logs, plans and small results live in the investigation repo, one folder per iteration, with a living `STATE.md`; solver changes stay in the solver's git, linked by a commit trailer. Shared rules and file templates: [experiments/experiment/](.github/skills/experiments/experiment/).
 
 ## Install for your user
 
@@ -56,9 +57,13 @@ Skills in `.github/skills/` are also available when you open this repository dir
 
 ## Changelog
 
+### 2026-12-09
+
+- Generalized the [experiment skills](.github/skills/experiments/experiment/SKILL.md) to numerical and ML investigations and moved them from `numerics/` to `experiments/`: domain profiles, layout mapping onto a repo's existing experiment conventions, a light flow, a runnable end to design, attach/monitor/recover with logged interventions in run, and a cold read in analyse. Replaces `analyze-runs`, whose checks live on in the [ML profile](.github/skills/experiments/experiment/domains/ml.md). Distilled from a retrospective of four ML analysis sessions.
+
 ### 2026-11-16
 
-- Added the [numerics experiment skills](.github/skills/numerics/experiment/SKILL.md): a router plus init, frame, design, run, analyse, review and close phases for iterative numerical investigations, with shared conventions and templates. Distilled from a retrospective of a multi-week solver investigation.
+- Added the [numerics experiment skills](.github/skills/experiments/experiment/SKILL.md): a router plus init, frame, design, run, analyse, review and close phases for iterative numerical investigations, with shared conventions and templates. Distilled from a retrospective of a multi-week solver investigation.
 
 ### 2026-11-13
 

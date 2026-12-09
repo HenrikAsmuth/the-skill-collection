@@ -40,3 +40,4 @@ cases:
     log:
     launched:
     finished:
+    interventions: []     # after launch: {date, what (restart, resume, new output folder, resources), why}

@@ -1,14 +1,14 @@
 ---
 name: experiment-design
-description: Turn approved predictions into a run plan with controls, fixed acceptance criteria and a solver spec.
+description: Turn approved predictions into a runnable plan with controls, fixed acceptance criteria and a solver spec.
 disable-model-invocation: true
 ---
 
 # Experiment design
 
-Turns the approved predictions into a run plan: the cheapest valid **test bed**, cases with **controls**, acceptance criteria fixed before any run, validated diagnostics, and `SPEC.md` when the solver must change.
+Turns the approved predictions into a run plan: the cheapest valid **test bed**, cases with **controls**, acceptance criteria fixed before any run, validated diagnostics, and `SPEC.md` when the solver must change. It ends **runnable**: configs generated, smoke-tested, and a launch command anyone can start by hand.
 
-Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first. Requires `frame_approved`.
+Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first, and the Design section of the domain profile. Requires `frame_approved`; in the light flow, first run steps 1–5 of [experiment-frame](../experiment-frame/SKILL.md) in this session, and step 9 approves both.
 
 ## Steps
 
@@ -35,4 +35,7 @@ Read [CONVENTIONS.md](../experiment/CONVENTIONS.md) first. Requires `frame_appro
 
 7. **Budget.** Estimate wall time and resources per case and in total against `CONSTRAINTS.md`. Order the cases so the cheapest discriminating ones finish first.
 
-8. **Approval.** Present the design, bottom line first. On approval set `design_approved` and phase `implement` (with `SPEC.md`) or `run` (without). Commit all stage changes in the investigation repo (`design: <summary>`) and hand back to `/experiment` per `CONVENTIONS.md`.
+8. **Runnable** (branch: no `SPEC.md`; with one, `experiment-run` generates after implementation). Generate every case configuration with the case generator from `CONSTRAINTS.md` and diff each against its control. Run the domain profile's smoke test on each case. Write the launch command into the Launch subsection of Design: from a fresh shell in the repo, it starts the cases detached; with `stages:`, one command per stage that starts only that stage's cases.
+   _Done when_ every diff shows exactly the change `plan.yaml` declares, every smoke test passed, and the launch command is written.
+
+9. **Approval.** Present the design with the smoke results, bottom line first (light flow: the Frame with it); a change requested by the user re-runs the steps it touches, including step 8. On approval set `design_approved` (light flow: and `frame_approved`) and phase `implement` (with `SPEC.md`) or `run` (without), update the repo-owned files design maintains, commit all stage changes in the investigation repo (`design: <summary>`) and hand back to `/experiment` per `CONVENTIONS.md`.
