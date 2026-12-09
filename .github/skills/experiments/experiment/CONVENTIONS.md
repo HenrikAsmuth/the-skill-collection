@@ -12,6 +12,7 @@ Shared reference for the `experiment-*` skills. Every phase skill reads it first
 AGENTS.md            pointers for any session in this repo
 CONTEXT.md, GLOSSARY.md, docs/adr/    domain model
 CONSTRAINTS.md       resources, data, solver, environment, hard rules
+paths.local.toml.example  template for gitignored paths.local.toml (user-specific paths)
 STATE.md             the current picture; the only document rewritten across iterations
 TESTBEDS.md          test beds, cost, proxy validity
 METRICS.md           metric definitions, scripts, reference values, validation status

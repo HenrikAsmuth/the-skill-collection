@@ -27,6 +27,7 @@ Defaults from `CONVENTIONS.md` unless set here.
 
 ## Data
 
+- Local paths file: `paths.local.toml` (gitignored; copy from `paths.local.toml.example` — holds user- and machine-specific paths)
 - Data root (large outputs):
 - Size limit for files kept in this repo:
 - Reference data:
