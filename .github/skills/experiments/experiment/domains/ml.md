@@ -26,7 +26,7 @@ Write each causal chain in model terms: which input, target, sample, loss term o
 
 - Each test arm changes one thing against the reference config. Where the noise band is unknown, give the reference at least three seeds.
 - When the gap is generalisation to held-out groups, weigh arms that add new groups above arms that add rows from known groups.
-- Smoke test per arm: a few optimiser steps plus one validation pass, from the frozen build, with the arm's real config.
+- Smoke test per arm: a few optimiser steps plus one validation pass, from the frozen build, with the arm's real config. In light flow or while design choices are being refined, confirm the split, input features, validation/evaluation metrics, and arm grid with the user first; during drafting, smoke at most a single control arm. Run the full sweep once immediately before final design approval.
 
 ## Run
 
